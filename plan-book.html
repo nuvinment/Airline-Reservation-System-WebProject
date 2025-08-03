@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyLink Airlines - Plan & Book</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+              <i id="planeIcon" class="fas fa-plane"></i>
+
+                <span>SkyLink</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="home.html#home" class="nav-link" data-section="home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="plan-book.html#plan-book" class="nav-link active" data-section="plan-book">Plan & Book</a>
+                </li>
+                <li class="nav-item">
+                    <a href="experience.html#experience" class="nav-link" data-section="experience">Experience</a>
+                </li>
+                <li class="nav-item">
+                    <a href="fly-smiles.html#fly-smiles" class="nav-link" data-section="fly-smiles">Fly Smiles</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Plan & Book Section -->
+    <section id="plan-book" class="section active">
+        <div class="section-header">
+            <h1>Plan & Book Your Journey</h1>
+            <p>Find the perfect flight for your next adventure</p>
+        </div>
+
+        <!-- Flight Results -->
+        <div id="flight-results" class="flight-results" style="display: none;">
+            <h2>Available Flights</h2>
+            <div id="flights-list"></div>
+        </div>
+
+        <!-- Booking Form -->
+        <div id="booking-form" class="booking-container" style="display: none;">
+            <h2>Complete Your Booking</h2>
+            <form id="passenger-form">
+                <div class="booking-section">
+                    <h3>Passenger Information</h3>
+                    <div id="passenger-details"></div>
+                </div>
+                
+                <div class="booking-section">
+                    <h3>Contact Information</h3>
+                    <div class="form-row">
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                </div>
+                
+                <div class="booking-section">
+                    <h3>Payment Information</h3>
+                    <div class="form-row">
+                        <input type="text" placeholder="Card Number" required>
+                        <input type="text" placeholder="MM/YY" required>
+                        <input type="text" placeholder="CVV" required>
+                    </div>
+                    <input type="text" placeholder="Cardholder Name" required>
+                </div>
+                
+                <div class="booking-total">
+                    <h3>Total: LKR<span id="total-price">0</span></h3>
+                </div>
+                
+                <button type="submit" class="book-btn">Complete Booking</button>
+            </form>
+        </div>
+
+     
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+    </div>
+
+        <!-- Services -->
+        <div class="services">
+            <div class="service">
+                <img src="seat.jpg" alt="Seat Selection">
+                <h3>Choose Your Seat</h3>
+                <p>Select your preferred seat from our interactive seat map</p>
+            </div>
+            <div class="service">
+                <img src="meals.jpg" alt="Meal Service">
+                <h3>Special Meals</h3>
+                <p>Pre-order your meal and dietary preferences</p>
+            </div>
+            <div class="service">
+                <img src="lounge.jpg" alt="Lounge Access">
+                <h3>Lounge Access</h3>
+                <p>Relax in our premium lounges worldwide</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkyLink Airlines</h4>
+                <p>Your trusted partner for safe, comfortable, and reliable air travel worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="home.html#home">Home</a></li>
+                    <li><a href="plan-book.html#plan-book">Book Flight</a></li>
+                    <li><a href="experience.html#experience">Experience</a></li>
+                    <li><a href="fly-smiles.html#fly-smiles">Rewards</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li>+94-11222111 SKYWINGS</li>
+                    <li>support@skylink.com</li>
+                    <li>24/7 Support</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href=""><i class="fab fa-facebook"></i></a>
+                    <a href=""><i class="fab fa-twitter"></i></a>
+                    <a href=""><i class="fab fa-instagram"></i></a>
+                    <a href=""><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SkyLink Airlines. All rights reserved.</p>
+        </div>
+    </footer>
+     <!-- Booking Confirmation Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-check-circle"></i>
+                <h2 data-translate="booking-confirmed">Booking Confirmed!</h2>
+            </div>
+            <div class="modal-body">
+                <p data-translate="booking-success">Your flight has been successfully booked.</p>
+                <div class="booking-id">
+                    <strong data-translate="booking-id">Booking ID:</strong>
+                    <span id="booking-id-display"></span>
+                </div>
+                <p data-translate="confirmation-email">A confirmation email has been sent to your registered email address.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn" onclick="closeBookingModal()" data-translate="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

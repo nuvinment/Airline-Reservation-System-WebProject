@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyLink Airlines - Your Journey Begins Here</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- top bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+              <i id="planeIcon" class="fas fa-plane"></i>
+
+                <span>SkyLink</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="home.html#home" class="nav-link active" data-section="home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="plan-book.html#plan-book" class="nav-link" data-section="plan-book">Plan & Book</a>
+                </li>
+                <li class="nav-item">
+                    <a href="experience.html#experience" class="nav-link" data-section="experience">Experience</a>
+                </li>
+                <li class="nav-item">
+                    <a href="fly-smiles.html#fly-smiles" class="nav-link" data-section="fly-smiles">Fly Smiles</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+    <!-- full video cannot be uploaded to github, therefore short video has been uploaded...!!! -->
+    <video class="bg-video" autoplay muted loop playsinline>
+        <img src="Home-Video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Overlay (should be on top of video, not contain it) -->
+    <div class="overlay"></div>
+
+    <!-- Foreground Content -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Adventure</h1>
+            <p>Experience premium travel with SkyWings Airlines. Book your flight today and soar to new destinations.</p>
+        </div>
+    </div>
+</section>
+
+
+
+
+        <!-- Flight Search Box -->
+        <div class="search-container">
+            <div class="search-box">
+                <h2>Book Your Flight</h2>
+                <form id="flight-search-form">
+                    <div class="trip-type">
+                        <label>
+                            <input type="radio" name="trip" value="round-trip" checked>
+                            <span>Round Trip</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="trip" value="one-way">
+                            <span>One Way</span>
+                        </label>
+                    </div>
+                    
+                    <div class="search-fields">
+                        <div class="field-group">
+                            <label>From</label>
+                            <select id="from-city" required>
+                                <option value="">Select departure city</option>
+                                <option value="NYC">New York (NYC)</option>
+                                <option value="LAX">Los Angeles (LAX)</option>
+                                <option value="CHI">Chicago (CHI)</option>
+                                <option value="MIA">Miami (MIA)</option>
+                                <option value="SEA">Seattle (SEA)</option>
+                                <option value="LAS">Las Vegas (LAS)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="field-group">
+                            <label>To</label>
+                            <select id="to-city" required>
+                                <option value="">Select destination city</option>
+                                <option value="NYC">New York (NYC)</option>
+                                <option value="LAX">Los Angeles (LAX)</option>
+                                <option value="CHI">Chicago (CHI)</option>
+                                <option value="MIA">Miami (MIA)</option>
+                                <option value="SEA">Seattle (SEA)</option>
+                                <option value="LAS">Las Vegas (LAS)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="field-group">
+                            <label>Departure</label>
+                            <input type="date" id="departure-date" required>
+                        </div>
+                        
+                        <div class="field-group" id="return-date-field">
+                            <label>Return</label>
+                            <input type="date" id="return-date">
+                        </div>
+                        
+                        <div class="field-group">
+                            <label>Passengers</label>
+                            <select id="passengers">
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                                <option value="3">3 Passengers</option>
+                                <option value="4">4 Passengers</option>
+                                <option value="5">5+ Passengers</option>
+                            </select>
+                        </div>
+                        
+                        <div class="field-group">
+                            <label>Class</label>
+                            <select id="class">
+                                <option value="economy">Economy</option>
+                                <option value="premium">Premium Economy</option>
+                                <option value="business">Business</option>
+                                <option value="first">First Class</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-search"></i>
+                        Search Flights
+                    </button>
+                </form>
+            </div>
+        </div>
+<!-- if there are no flights -->
+        <div id="popup-message" class="popup hidden">
+  <p id="popup-text"></p>
+  <button type="submit" class="ok-btn">OK</button>
+</div>
+
+
+
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Safe Travel</h3>
+                <p>Your safety is our priority with enhanced health protocols</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-clock"></i>
+                <h3>On-Time Performance</h3>
+                <p>98% on-time arrival rate for reliable travel planning</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-star"></i>
+                <h3>Premium Service</h3>
+                <p>Award-winning service and comfort at every altitude</p>
+            </div>
+        </div>
+
+        <!-- Special Offers -->
+        <div class="offers-section">
+            <div class="section-title">
+                <h2>Special Offers</h2>
+                <p>Don't miss out on these amazing deals</p>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card featured">
+                    <div class="offer-badge">Limited Time</div>
+                    <img src="summer-sale.jpg" alt="Summer Sale">
+                    <div class="offer-content">
+                        <h3>Summer Escape Sale</h3>
+                        <p class="offer-description">Fly to tropical destinations with up to 40% off regular fares</p>
+                        <div class="offer-details">
+                            <span class="discount">Up to 40% OFF</span>
+                            <span class="validity">Valid until Aug 31</span>
+                        </div>
+                        <button class="offer-btn">Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="offer-card">
+                    <div class="offer-badge">New Route</div>
+                    <img src="new-route.jpg" alt="New Route">
+                    <div class="offer-content">
+                        <h3>New Route Launch</h3>
+                        <p class="offer-description">Celebrate our new route to Tokyo with special introductory fares</p>
+                        <div class="offer-details">
+                            <span class="discount">From LKR 199,000</span>
+                            <span class="validity">Limited seats</span>
+                        </div>
+                        <button class="offer-btn">Explore</button>
+                    </div>
+                </div>
+                
+                <div class="offer-card">
+                    <div class="offer-badge">Business Class</div>
+                    <img src="business-class.jpg" alt="Business Class">
+                    <div class="offer-content">
+                        <h3>Business Class Upgrade</h3>
+                        <p class="offer-description">Upgrade to Business Class for just $299 on select routes</p>
+                        <div class="offer-details">
+                            <span class="discount">Upgrade LKR 89,000</span>
+                            <span class="validity">This month only</span>
+                        </div>
+                        <button class="offer-btn">Upgrade</button>
+                    </div>
+                </div>
+                
+                <div class="offer-card">
+                    <div class="offer-badge">Miles Bonus</div>
+                    <img src="weekend.jpg" alt="Miles Bonus">
+                    <div class="offer-content">
+                        <h3>Double Miles Weekend</h3>
+                        <p class="offer-description">Earn double Fly Smiles miles on all weekend flights</p>
+                        <div class="offer-details">
+                            <span class="discount">2x Miles</span>
+                            <span class="validity">Every weekend</span>
+                        </div>
+                        <button class="offer-btn">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- News & Updates -->
+        <div class="news-section">
+            <div class="section-title">
+                <h2>Latest News & Updates</h2>
+                <p>Stay informed with the latest from SkyWings</p>
+            </div>
+            <div class="news-container">
+                <div class="news-featured">
+                    <article class="news-article featured">
+                        <img src="aircraft.jpg" alt="Fleet Expansion">
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">Company News</span>
+                                <span class="news-date">July 25, 2025</span>
+                            </div>
+                            <h3>SkyWings Expands Fleet with 20 New Aircraft</h3>
+                            <p>We're excited to announce the addition of 20 state-of-the-art aircraft to our fleet, featuring the latest in fuel efficiency and passenger comfort technology.</p>
+                            <a href="#" class="read-more">Read Full Story</a>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="news-grid">
+                    <article class="news-article">
+                        <img src="safety.jpg" alt="Health Measures">
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">Safety</span>
+                                <span class="news-date">July 22, 2025</span>
+                            </div>
+                            <h4>Enhanced Health & Safety Protocols</h4>
+                            <p>New measures implemented across all flights and terminals for your safety and peace of mind.</p>
+                            <a href="#" class="read-more">Learn More</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-article">
+                        <img src="mobile-app.jpg" alt="Mobile App">
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">Technology</span>
+                                <span class="news-date">July 20, 2025</span>
+                            </div>
+                            <h4>New Mobile App Features</h4>
+                            <p>Check-in faster, track your bags, and manage your bookings with our updated mobile app.</p>
+                            <a href="#" class="read-more">Download Now</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-article">
+                        <img src="aviation.jpg" alt="Sustainability">
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">Sustainability</span>
+                                <span class="news-date">July 18, 2025</span>
+                            </div>
+                            <h4>Commitment to Sustainable Aviation</h4>
+                            <p>Our new partnership aims to reduce carbon emissions by 30% over the next five years.</p>
+                            <a href="#" class="read-more">Read More</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-article">
+                        <img src="award.jpg" alt="Award">
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">Awards</span>
+                                <span class="news-date">July 15, 2025</span>
+                            </div>
+                            <h4>Best Customer Service Award 2025</h4>
+                            <p>SkyLink wins prestigious industry award for outstanding customer service excellence.</p>
+                            <a href="#" class="read-more">View Details</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="newsletter-section">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for exclusive offers, travel tips, and the latest news from SkyWings Airlines.</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form">
+                    <div class="newsletter-input-group">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </div>
+                    <div class="newsletter-checkbox">
+                        <label>
+                            <input type="checkbox" required>
+                            <span>I agree to receive promotional emails and updates</span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkyLink Airlines</h4>
+                <p>Your trusted partner for safe, comfortable, and reliable air travel worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="home.html#home">Home</a></li>
+                    <li><a href="plan-book.html#plan-book">Book Flight</a></li>
+                    <li><a href="experience.html#experience">Experience</a></li>
+                    <li><a href="fly-smiles.html#fly-smiles">Rewards</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li>+94-11222111 SKYLINK</li>
+                    <li>support@skylink.com</li>
+                    <li>24/7 Support</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SkyLink Airlines. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyLink Airlines - Fly Smiles Rewards</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+              <i id="planeIcon" class="fas fa-plane"></i>
+
+                <span>SkyLink</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="home.html#home" class="nav-link" data-section="home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="plan-book.html#plan-book" class="nav-link" data-section="plan-book">Plan & Book</a>
+                </li>
+                <li class="nav-item">
+                    <a href="experience.html#experience" class="nav-link" data-section="experience">Experience</a>
+                </li>
+                <li class="nav-item">
+                    <a href="fly-smiles.html#fly-smiles" class="nav-link active" data-section="fly-smiles">Fly Smiles</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fly Smiles Section -->
+    <section id="fly-smiles" class="section active">
+        <div class="section-header">
+            <h1>Fly Smiles Rewards</h1>
+            <p>Earn miles and enjoy exclusive benefits with every flight</p>
+        </div>
+
+        <div class="rewards-hero">
+            <div class="rewards-content">
+                <h2>Join Fly Smiles Today</h2>
+                <p>Start earning miles immediately and unlock a world of benefits including priority boarding, lounge access, and free upgrades.</p>
+                <button class="join-btn">Join Now - It's Free!</button>
+            </div>
+            <img src="reward.jpg" alt="Rewards Program">
+        </div>
+
+        <div class="membership-tiers">
+            <div class="tier">
+                <div class="tier-badge silver">Silver</div>
+                <h3>Silver Member</h3>
+                <ul>
+                    <li>Priority check-in</li>
+                    <li>Extra baggage allowance</li>
+                    <li>25% bonus miles</li>
+                    <li>Free seat selection</li>
+                </ul>
+                <p class="tier-requirement">Fly 25,000 miles annually</p>
+            </div>
+            
+            <div class="tier featured">
+                <div class="tier-badge gold">Gold</div>
+                <h3>Gold Member</h3>
+                <ul>
+                    <li>Priority boarding</li>
+                    <li>Lounge access</li>
+                    <li>50% bonus miles</li>
+                    <li>Free upgrades (subject to availability)</li>
+                    <li>Dedicated customer service</li>
+                </ul>
+                <p class="tier-requirement">Fly 50,000 miles annually</p>
+            </div>
+            
+            <div class="tier">
+                <div class="tier-badge platinum">Platinum</div>
+                <h3>Platinum Member</h3>
+                <ul>
+                    <li>Guaranteed upgrades</li>
+                    <li>Premium lounge access</li>
+                    <li>100% bonus miles</li>
+                    <li>Complimentary companion tickets</li>
+                    <li>Personal travel concierge</li>
+                </ul>
+                <p class="tier-requirement">Fly 100,000 miles annually</p>
+            </div>
+        </div>
+
+        <div class="rewards-calculator">
+            <h3>Miles Calculator</h3>
+            <div class="calculator">
+                <select id="calc-from">
+                    <option value="">From</option>
+                    <option value="NYC">New York</option>
+                    <option value="LAX">Los Angeles</option>
+                    <option value="CHI">Chicago</option>
+                </select>
+                <select id="calc-to">
+                    <option value="">To</option>
+                    <option value="NYC">New York</option>
+                    <option value="LAX">Los Angeles</option>
+                    <option value="CHI">Chicago</option>
+                </select>
+                <button id="calculate-miles">Calculate Miles</button>
+                <div id="miles-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkyLink Airlines</h4>
+                <p>Your trusted partner for safe, comfortable, and reliable air travel worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="home.html#home">Home</a></li>
+                    <li><a href="plan-book.html#plan-book">Book Flight</a></li>
+                    <li><a href="experience.html#experience">Experience</a></li>
+                    <li><a href="fly-smiles.html#fly-smiles">Rewards</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li>+94-11222111 SKYWINGS</li>
+                    <li>support@skylink.com</li>
+                    <li>24/7 Support</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SkyLink Airlines. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
